@@ -1,27 +1,24 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Performance React 2025</h1>
-        <p>Un proyecto básico de React</p>
-        
-        <div className="card">
-          <button onClick={() => setCount((count) => count + 1)}>
-            Contador: {count}
-          </button>
-        </div>
-        
-        <p className="read-the-docs">
-          Haz clic en el botón para incrementar el contador
-        </p>
-      </header>
-    </div>
-  )
+    <Router>
+      <div className="App">
+        <nav>
+          <Link to="/">Inicio</Link>
+          <Link to="/dashboard">Dashboard</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Routes>
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;
